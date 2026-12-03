@@ -342,7 +342,7 @@ h3,.proj h3,.doc h3,.now b{letter-spacing:.005em}
 <section id="accueil" data-hero="b"><div class="wrap">
 <h1>Sirine <span class="c2">Grich</span></h1>
 <div class="hrow"><div class="hl2"><p class="sub">Étudiante en BTS SIO option SLAM</p>
-<div class="row"><a class="lnk" href="https://github.com/sirin3gr"><span>GitHub</span><i aria-hidden="true">↗</i></a><a class="lnk" href="https://www.linkedin.com/in/sirine-g-5b9801351/"><span>LinkedIn</span><i aria-hidden="true">↗</i></a><a class="lnk" href="#contact"><span>Mon adresse mail</span><i aria-hidden="true">↗</i></a></div></div>
+<div class="row"><a class="lnk" href="https://github.com/sirin3gr" target="_blank" rel="noopener noreferrer"><span>GitHub</span><i aria-hidden="true">↗</i></a><a class="lnk" href="https://www.linkedin.com/in/sirine-g-5b9801351/" target="_blank" rel="noopener noreferrer"><span>LinkedIn</span><i aria-hidden="true">↗</i></a><a class="lnk" href="#contact"><span>Mon adresse mail</span><i aria-hidden="true">↗</i></a></div></div>
 <aside class="now" aria-label="En ce moment"><p><b>Alternance</b>SIET Déménagement</p><p><b>Formation</b>BTS SIO option SLAM, deuxième année</p><a class="lnk" href="#projets"><span>Voir mes projets</span><i aria-hidden="true">↗</i></a></aside></div></div>
 <div class="mq" aria-hidden="true"><div class="mqt"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>C#</span><span>PHP</span><span>WordPress</span><span>SQL</span><span>Git</span><span>HTML</span><span>CSS</span><span>JavaScript</span><span>C#</span><span>PHP</span><span>WordPress</span><span>SQL</span><span>Git</span></div></div></section>
 
@@ -421,8 +421,8 @@ h3,.proj h3,.doc h3,.now b{letter-spacing:.005em}
 <section id="contact" style="min-height:70vh"><div class="wrap">
 <h2>Contact</h2>
 <div class="row">
-<a class="lnk" href="https://github.com/sirin3gr"><span>GitHub</span><i aria-hidden="true">↗</i></a>
-<a class="lnk" href="https://www.linkedin.com/in/sirine-g-5b9801351/"><span>LinkedIn</span><i aria-hidden="true">↗</i></a>
+<a class="lnk" href="https://github.com/sirin3gr" target="_blank" rel="noopener noreferrer"><span>GitHub</span><i aria-hidden="true">↗</i></a>
+<a class="lnk" href="https://www.linkedin.com/in/sirine-g-5b9801351/" target="_blank" rel="noopener noreferrer"><span>LinkedIn</span><i aria-hidden="true">↗</i></a>
 <a class="lnk" href="mailto:gr.sirine23@gmail.com"><span>gr.sirine23@gmail.com</span><i aria-hidden="true">↗</i></a>
 </div></div></section>
 </main>
@@ -565,6 +565,9 @@ addEventListener('scroll',function(){var y=scrollY;
  if(y>60&&y>ly+2)nv.classList.add('hide');else if(y<ly-2)nv.classList.remove('hide');
  ly=y;clearTimeout(tm);tm=setTimeout(function(){nv.classList.remove('hide')},220)},{passive:true});
 nv.addEventListener('focusin',function(){nv.classList.remove('hide')});})();
+
+(function(){var c=document.querySelector('#contact a[href^="mailto:"]'),h=document.querySelector('#accueil a[href="#contact"]');
+if(c&&h){h.setAttribute('href',c.getAttribute('href'));var sp=h.querySelector('span');if(sp)sp.textContent=c.textContent.replace(/[\s\u2197]+$/,'').trim()}})();
 </script>
 </body>
 </html>
