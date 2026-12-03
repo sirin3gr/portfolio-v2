@@ -331,6 +331,42 @@ h3,.proj h3,.doc h3,.now b{letter-spacing:.005em}
 
 #accueil[data-hero="b"] h1{font-size:clamp(54px,12.6vw,204px)}@media (min-width:761px){#accueil h1{white-space:nowrap}}
 .miss .grp{font-size:15px;font-weight:600;color:var(--acc);letter-spacing:0;margin:0}
+
+footer.ft{display:block;padding:0;margin-top:40px;font-size:14px;color:var(--base)}
+.ft-in{background:var(--ink);border-radius:44px 44px 0 0;padding:clamp(36px,6vw,72px) max(24px,env(safe-area-inset-left,0px)) 26px;max-width:none}
+.ft-name{font:800 clamp(52px,13vw,200px)/.9 var(--head);letter-spacing:-.015em;margin:0 auto;max-width:1180px;color:var(--base);opacity:.96}
+.ft-nav{position:static!important;transform:none!important;display:flex!important;flex-wrap:wrap;gap:8px 28px;max-width:1180px;margin:clamp(24px,4vw,44px) auto 0;padding:0!important;border-radius:0!important;width:auto!important;background:none!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none;backdrop-filter:none;opacity:1;pointer-events:auto;overflow:visible}
+.ft-nav a{color:var(--base)!important;background:none!important;padding:4px 0!important;font:500 15px var(--body);border-bottom:2px solid transparent;border-radius:0!important;transition:border-color .3s,color .3s}
+.ft-nav a:hover,.ft-nav a:focus-visible{border-bottom-color:var(--vi)}
+.ft-bot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px 24px;max-width:1180px;margin:clamp(28px,5vw,56px) auto 0;padding-top:20px;border-top:1px solid rgba(253,241,204,.22);color:rgba(253,241,204,.78);font-size:13px}
+.ft-top{color:var(--base);border-bottom:2px solid var(--mi);padding-bottom:2px}
+.ft-top:hover{color:var(--mi)}
+.ft a:focus-visible{outline:2px solid var(--mi);outline-offset:4px;border-radius:4px}
+.cbtn{position:fixed;left:max(18px,env(safe-area-inset-left,0px));bottom:max(18px,env(safe-area-inset-bottom,0px));z-index:40;background:var(--acc);color:#fff;border:0;border-radius:999px;padding:14px 26px;font:600 15px var(--body);cursor:pointer;box-shadow:0 8px 22px rgba(196,43,52,.32);transition:background .3s,transform .3s}
+.cbtn.off{opacity:0;pointer-events:none;transform:translateY(10px)}
+.cbtn:hover{background:var(--ink);transform:translateY(-2px)}
+.cbtn:focus-visible{outline:3px solid var(--mi);outline-offset:3px}
+.cm[hidden]{display:none}
+.cm{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:16px}
+.cm-bd{position:absolute;inset:0;background:rgba(59,18,19,.45);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.cm-box{position:relative;width:min(100%,560px);max-height:calc(100vh - 32px);overflow:auto;background:var(--base);border-radius:28px;padding:30px clamp(18px,4vw,30px) 26px;box-shadow:0 30px 70px rgba(59,18,19,.35);outline:0;animation:cmin .35s cubic-bezier(.2,.7,.2,1)}
+@keyframes cmin{from{opacity:0;transform:translateY(14px) scale(.98)}}
+.cm-h{font:800 clamp(28px,5vw,38px)/1.1 var(--head);margin:0 44px 20px 0;color:var(--ink)}
+.cm-x{position:absolute;right:16px;top:16px;width:40px;height:40px;border:0;border-radius:12px;background:rgba(59,18,19,.08);color:var(--ink);font-size:16px;cursor:pointer}
+.cm-x:hover{background:var(--ink);color:var(--base)}
+.cm-x:focus-visible,.cm-b:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.cm-list{display:grid;gap:12px}
+.cm-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:6px 14px;background:#fff;border-radius:20px;padding:14px 16px;box-shadow:0 8px 22px rgba(59,18,19,.08)}
+.cm-ic{display:grid;place-items:center;width:46px;height:46px;border-radius:14px;background:var(--s1);color:var(--acc)}
+.cm-tx{min-width:0}
+.cm-tx b{display:block;font:700 16px var(--body);color:var(--ink)}
+.cm-tx span{display:block;font-size:14px;color:var(--mut);overflow-wrap:anywhere}
+.cm-act{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.cm-b{display:inline-block;border:1.5px solid var(--ink);background:none;color:var(--ink);border-radius:12px;padding:9px 16px;font:600 14px var(--body);cursor:pointer;transition:background .3s,color .3s}
+.cm-b:hover{background:var(--ink);color:var(--base)}
+.cm-live{margin:12px 0 0;min-height:1.4em;font-size:13px;color:var(--acc);font-weight:600}
+@media (max-width:520px){.cm-row{grid-template-columns:auto minmax(0,1fr)}.cm-act{grid-column:1/-1;justify-content:flex-start}}
+@media (prefers-reduced-motion:reduce){.cm-box{animation:none}.cbtn{transition:none}}
 </style>
 </head>
 <body>
@@ -426,7 +462,30 @@ h3,.proj h3,.doc h3,.now b{letter-spacing:.005em}
 <a class="lnk" href="mailto:gr.sirine23@gmail.com"><span>gr.sirine23@gmail.com</span><i aria-hidden="true">↗</i></a>
 </div></div></section>
 </main>
-<footer><span>© 2026 - Sirine Grich - Tous droits réservés</span></footer>
+<footer class="ft">
+<div class="ft-in">
+<p class="ft-name" aria-hidden="true">Sirine Grich</p>
+<nav class="ft-nav" aria-label="Pied de page">
+<a href="#accueil">accueil</a><a href="#apropos">qui suis-je ?</a><a href="#entreprise">entreprise</a><a href="#projets">projets</a><a href="#competences">compétences</a><a href="#veille">veille</a><a href="#contact">contact</a>
+</nav>
+<div class="ft-bot"><span>© 2026 - Sirine Grich - Tous droits réservés</span><a href="#accueil" class="ft-top">Retour en haut</a></div>
+</div>
+</footer>
+<button class="cbtn" id="cbtn" type="button" aria-haspopup="dialog" aria-controls="cmodal">Me contacter</button>
+<div class="cm" id="cmodal" role="dialog" aria-modal="true" aria-labelledby="cm-t" hidden>
+<div class="cm-bd" data-close></div>
+<div class="cm-box" tabindex="-1">
+<button class="cm-x" type="button" data-close aria-label="Fermer">&#10005;</button>
+<p class="cm-h" id="cm-t">Me contacter</p>
+<div class="cm-list">
+<div class="cm-row"><span class="cm-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg></span><div class="cm-tx"><b>Écrire</b><span id="cm-mail"></span></div><div class="cm-act"><a class="cm-b" id="cm-w" href="#contact">Écrire</a><button class="cm-b" id="cm-c" type="button">Copier</button></div></div>
+<div class="cm-row"><span class="cm-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 11v5M8 8v.01M12 16v-5M12 13a2.5 2.5 0 0 1 5 0v3"/></svg></span><div class="cm-tx"><b>LinkedIn</b><span>Voir mon profil</span></div><div class="cm-act"><a class="cm-b" href="https://www.linkedin.com/in/sirine-g-5b9801351/" target="_blank" rel="noopener noreferrer">Ouvrir</a></div></div>
+<div class="cm-row"><span class="cm-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg></span><div class="cm-tx"><b>GitHub</b><span>Voir mes projets</span></div><div class="cm-act"><a class="cm-b" href="https://github.com/sirin3gr" target="_blank" rel="noopener noreferrer">Ouvrir</a></div></div>
+<div class="cm-row"><span class="cm-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg></span><div class="cm-tx"><b>Mon CV</b><span>Consulter en ligne</span></div><div class="cm-act"><a class="cm-b" href="docs/CV-Alternance.pdf" target="_blank" rel="noopener noreferrer">Ouvrir</a></div></div>
+</div>
+<p class="cm-live" id="cm-live" role="status" aria-live="polite"></p>
+</div>
+</div>
 
 <script>
 (function(){
@@ -568,6 +627,26 @@ nv.addEventListener('focusin',function(){nv.classList.remove('hide')});})();
 
 (function(){var c=document.querySelector('#contact a[href^="mailto:"]'),h=document.querySelector('#accueil a[href="#contact"]');
 if(c&&h){h.setAttribute('href',c.getAttribute('href'));var sp=h.querySelector('span');if(sp)sp.textContent=c.textContent.replace(/[\s\u2197]+$/,'').trim()}})();
+
+(function(){var m=document.getElementById('cmodal'),b=document.getElementById('cbtn'),box=m.querySelector('.cm-box'),
+src=document.querySelector('#contact a[href^="mailto:"]'),mail=src?src.getAttribute('href').replace(/^mailto:/,''):'',
+tx=document.getElementById('cm-mail'),w=document.getElementById('cm-w'),c=document.getElementById('cm-c'),lv=document.getElementById('cm-live'),tm;
+if(mail){tx.textContent=mail;w.setAttribute('href','mailto:'+mail)}else{w.hidden=true;c.hidden=true}
+function open(){m.hidden=false;document.body.style.overflow='hidden';box.focus()}
+function close(){m.hidden=true;document.body.style.overflow='';b.focus()}
+b.addEventListener('click',open);
+m.addEventListener('click',function(e){if(e.target.hasAttribute('data-close'))close()});
+document.addEventListener('keydown',function(e){if(m.hidden)return;if(e.key==='Escape')close();
+ if(e.key==='Tab'){var f=m.querySelectorAll('a[href],button:not([hidden])');if(!f.length)return;var a=f[0],z=f[f.length-1];
+  if(e.shiftKey&&(document.activeElement===a||document.activeElement===box)){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
+function done(ok){lv.textContent=ok?'Adresse copiée.':'Copie impossible : sélectionne l\u2019adresse et copie-la.';c.textContent=ok?'Copié':'Copier';clearTimeout(tm);tm=setTimeout(function(){c.textContent='Copier';lv.textContent=''},2200)}
+c.addEventListener('click',function(){
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(mail).then(function(){done(true)},fb)}else fb();
+ function fb(){var t=document.createElement('textarea');t.value=mail;t.setAttribute('readonly','');t.style.cssText='position:fixed;opacity:0';document.body.appendChild(t);t.select();var ok=false;try{ok=document.execCommand('copy')}catch(e){}document.body.removeChild(t);done(ok)}});
+})();
+
+(function(){var b=document.getElementById('cbtn'),f=document.querySelector('footer.ft');
+if(b&&f&&'IntersectionObserver' in window){new IntersectionObserver(function(e){b.classList.toggle('off',e[0].isIntersecting)},{threshold:.15}).observe(f)}})();
 </script>
 </body>
 </html>
