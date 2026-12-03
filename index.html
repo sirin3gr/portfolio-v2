@@ -1,13 +1,29 @@
 <!DOCTYPE html>
+<!-- ===================================================================
+     MON PORTFOLIO - Sirine Grich (BTS SIO option SLAM)
+     Tout le site est dans CE fichier : le HTML (le contenu), le CSS (le style)
+     et le JavaScript (les animations). Les PDF sont dans le dossier docs/
+     et les captures de mes projets dans le dossier img/.
+     Astuce : Ctrl+F pour retrouver une rubrique (ex : "id=\"projets\"").
+     =================================================================== -->
 <html lang="fr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sirine Grich - Portfolio BTS SIO SLAM</title>
+<!-- Les polices viennent de Google Fonts : Bricolage Grotesque pour les titres, Poppins pour le reste -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Poppins:wght@400;500;600;700&display=swap">
 <style>
+/* =====================  MON CSS (le style du site)  =====================
+   Petit rappel pour moi : j'ai changé plusieurs fois de design en cours de route.
+   Quand deux règles visent le même élément, c'est la dernière écrite (la plus
+   basse dans le fichier) qui gagne. C'est pour ça que mes réglages actuels
+   (palette tomate et olive) sont plus bas, et que les premiers blocs sont
+   surtout des restes des anciennes versions. */
+
+/* Les couleurs et polices de départ, stockées dans des variables (--nom) */
 :root{--base:#EFE6FB;--fg:#26103F;--mut:#5E4A7C;--acc:#6A3FA8;--g1:rgba(255,255,255,.5);--g2:rgba(255,255,255,.28);--gb:rgba(255,255,255,.75);--gs:0 12px 40px rgba(90,42,130,.18);--b1:#B79AE0;--b2:#8E5BD0;--b3:#E9C8F4;--b4:#6A3FA8;--bo:.75;--line:rgba(38,16,63,.2);
 --head:'Sora',system-ui,sans-serif;--body:'Manrope',system-ui,sans-serif}
 :root[data-t="dark"]{--base:#120A22;--fg:#EDE3FB;--mut:#B6A2D6;--acc:#CDB8EE;--g1:rgba(255,255,255,.09);--g2:rgba(255,255,255,.05);--gb:rgba(255,255,255,.2);--gs:0 12px 44px rgba(0,0,0,.45);--b1:#5A2A82;--b2:#7E55B8;--b3:#3B1E66;--b4:#A47EE0;--bo:.55;--line:rgba(237,227,251,.24)}
@@ -112,6 +128,7 @@ section{padding-bottom:110px}}
 @media (max-width:760px){#ov{grid-template-columns:1fr;grid-template-rows:auto 190px}.slot{order:-1;min-height:190px}.tl li{grid-template-columns:1fr;gap:4px}.logo{display:none}}
 @media (prefers-reduced-motion:reduce){.bg i{animation:none}html{scroll-behavior:auto}}
 
+/* ---- Version 3 : effet verre, trait animé au-dessus des blocs, accueil ---- */
 /* ---- v3 : verre, rythme, accueil ---- */
 section{position:relative}
 .hl{border-top:0;position:relative}
@@ -148,6 +165,7 @@ section{position:relative}
 .doc .d1{color:var(--mut);font-size:15px}
 .doc .lnk{margin-top:10px}
 
+/* Page d'accueil : mise en page du bloc avec mon nom */
 #accueil .wrap{position:relative;z-index:1}
 #accueil[data-hero="a"] h1{font-size:clamp(60px,11vw,168px)}
 #accueil[data-hero="b"]{align-items:center;text-align:center}
@@ -170,6 +188,7 @@ body{transition:background .5s,color .5s}
 #accueil[data-hero="b"] .sub,#accueil[data-hero="b"] h1{margin-inline:0}
 #accueil[data-hero="b"] .row{justify-content:flex-start}
 
+/* Ancien design (beige/vert avec bordures épaisses). Je le garde, mais il est recouvert par les règles plus bas. */
 :root,:root[data-t="dark"]{--head:'Big Shoulders Display','Arial Narrow',sans-serif;--body:'Poppins',system-ui,sans-serif;--base:#FBF1D6;--fg:#3D3730;--mut:#6B5E50;--acc:#2A5E35;--line:#3D3730;--g1:#fff;--g2:#fff;--gb:#3D3730;--gs:none;color-scheme:light;
 --ink:#3D3730;--vi:#AFB880;--pk:#E88BAA;--mi:#8FD0C9;--bu:#DAB065;--sk:#C2A58B;
 --b-bg:rgba(255,255,255,.65);--b-tx:#3D3730;--b-r1:#fff;--b-r2:#C2A58B;--b-c:#3D3730;--b-on:#fff;--b-sh:0 6px 12px rgba(0,0,0,.12);--b-shh:0 8px 16px rgba(0,0,0,.16);--b-bd:2px solid #3D3730;--hb-bg:rgba(255,255,255,.7);--hb-bd:2px solid #3D3730}
@@ -210,6 +229,7 @@ section{padding-bottom:140px}
 @keyframes tw{to{transform:rotate(90deg) scale(.8)}}
 @media (max-width:760px){section{padding-bottom:120px}.disc{opacity:calc(var(--dv,1)*.5)}}
 
+/* Couleurs pastel utilisées pour les cartes (projets, PDF) */
 :root{--s1:#EEF0D8;--s2:#DDF0EC;--s3:#F8E0DA;--s4:#FBEBC4;--d1:#FDE8B4;--d2:#EFC8AB;--d3:#E5A087}
 .plist .proj:nth-child(1){background:var(--s1)}.plist .proj:nth-child(2){background:var(--s2)}.plist .proj:nth-child(3){background:var(--s3)}.plist .proj:nth-child(4){background:var(--s4)}
 .doc:nth-child(2){background:var(--s2)}
@@ -222,10 +242,17 @@ body{background-image:linear-gradient(color-mix(in srgb,var(--ink) 6%,transparen
 #pl button[aria-pressed=true]{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--ink)}
 @media (max-width:1099px){#pl{display:none}}
 
+/* ===== DESIGN ACTUEL : palette "Tomate et olive" =====
+   Ici je redéfinis les couleurs principales :
+   --base = fond crème, --ink = texte brun foncé, --acc = rouge tomate (boutons, accents),
+   --vi = rose, --mi = orange, --pk = vert olive.
+   --head = police des titres, --body = police du texte. */
 :root,:root[data-t="dark"]{--base:#FDF1CC;--ink:#3B1213;--mut:#6E3B3B;--acc:#C42B34;--vi:#DF4C74;--mi:#FC8A2D;--pk:#9E9820;--bu:#FCE9AB;--sk:#FCE9AB;--s1:#FBE3EA;--s2:#FDEBD6;--s3:#F1F0CF;--s4:#FDF1CC;--d1:#FCE9AB;--d2:#FC8A2D;--d3:#C42B34;--fg:#3B1213;--line:rgba(59,18,19,.14);--gb:rgba(255,255,255,.85);--b-tx:#3B1213;--b-c:#C42B34;--b-on:#fff;--b-bd:0;--hb-bd:0;--b-bg:rgba(255,255,255,.62);--b-r1:#fff;--b-r2:#E8A3AB;--hb-bg:rgba(255,255,255,.7);--head:'Bricolage Grotesque','Poppins',system-ui,sans-serif;--body:'Poppins',system-ui,sans-serif}
+/* Je cache les éléments de l'ancien design que je n'utilise plus */
 #pl,.disc,.sp{display:none!important}
 body{background-image:none;background:linear-gradient(180deg,#FDF1CC 0%,#FCE9AB 45%,#FDF1CC 100%) fixed}
 h1,h2,h3,.logo,nav a,#cap,.hero .hs,#ov h3{font-family:var(--head)}
+/* Style des titres : h1 = mon nom, h2 = titres de rubriques, h3 = sous-titres */
 h1{font-weight:800;text-transform:none;letter-spacing:-.045em;line-height:.92;font-size:clamp(64px,11.5vw,176px)}h1 .c2{display:inline;color:var(--acc)}
 h2{font-weight:800;text-transform:none;letter-spacing:-.04em;line-height:.98;font-size:clamp(40px,5.8vw,88px)}h2::before,h2::after{content:none!important}
 h3,.proj h3,.doc h3{font-family:var(--head);font-weight:700;text-transform:none;letter-spacing:-.02em;font-size:28px;line-height:1.05}
@@ -233,6 +260,7 @@ h3,.proj h3,.doc h3{font-family:var(--head);font-weight:700;text-transform:none;
 .sub,.tl b,.proj small,.doc .chip,.cd em,#ov .meta,.hero .hd,.chips li,.tl span{font-family:var(--body)}
 .sub{color:var(--mut);font-weight:500}
 .tl b,.proj small,.doc .chip,.cd em{font-weight:700}
+/* Cartes sans bordure, avec une ombre douce et des coins bien arrondis */
 .glass,.proj,.doc,.cd,.hero,nav,.logo.glass,.chips li,#pl{border:0!important}
 .glass,.proj,.doc,.hero{box-shadow:0 14px 36px rgba(59,18,19,.10)!important;border-radius:30px}
 .proj{padding:28px 32px!important;margin-bottom:18px}
@@ -246,11 +274,13 @@ nav a.on{background:var(--acc);color:#fff}
 #cap{text-transform:none;font-weight:800}
 .hl{border-color:var(--line)}
 .tools p{color:var(--ink)}
+/* Boutons-liens (GitHub, LinkedIn...) : juste du texte avec un trait dessous qui grossit au survol */
 .lnk{font:600 16px/1.3 var(--body);color:var(--ink)}
 .lnk span{background:linear-gradient(var(--acc),var(--acc)) 0 100%/100% 2px no-repeat;padding-bottom:5px;transition:background-size .45s cubic-bezier(.2,.7,.2,1),color .3s}
 .lnk:hover span,.lnk:focus-visible span{color:var(--acc);background-size:100% 4px}
 .lnk:focus-visible{outline:2px solid var(--acc);outline-offset:6px;border-radius:4px}
 .row{gap:14px 34px}
+/* Aperçu des projets : le bloc qui s'ouvre/se ferme avec le bouton "Afficher l'aperçu" */
 .proj{position:relative}
 .pvb{margin-top:6px}
 .pv{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr);min-width:0;grid-template-rows:0fr;transition:grid-template-rows .6s cubic-bezier(.2,.7,.2,1)}
@@ -259,6 +289,7 @@ nav a.on{background:var(--acc);color:#fff}
 .pvin{padding-top:22px}
 .strip{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 14px;scrollbar-width:none}
 .strip::-webkit-scrollbar{display:none}
+/* Les images de l'aperçu (captures d'écran). Si une image manque, le dégradé reste visible à la place */
 .shot{position:relative;flex:0 0 min(78%,560px);aspect-ratio:16/10;margin:0;border-radius:18px;overflow:hidden;scroll-snap-align:start;background:linear-gradient(135deg,var(--s1),var(--s3));box-shadow:0 10px 26px rgba(59,18,19,.12)}
 .shot:nth-child(2){background:linear-gradient(135deg,var(--s2),var(--s1))}
 .shot:nth-child(3){background:linear-gradient(135deg,var(--s3),var(--s2))}
@@ -269,6 +300,7 @@ nav a.on{background:var(--acc);color:#fff}
 .pvnav{display:flex;gap:28px;align-items:center;margin-top:4px}
 .pvnav .ct{font:500 14px var(--body);color:var(--mut)}
 
+/* Boutons différenciés : PDF en contour, "Voir l'article" en plein rouge, flèches de l'aperçu... */
 body{letter-spacing:0}
 .lnk{font-family:var(--body)}
 nav a{font-size:12.5px;font-weight:600;padding:10px 13px}
@@ -295,6 +327,7 @@ nav a{font-size:12.5px;font-weight:600;padding:10px 13px}
 .pvp:hover span,.pvn:hover span{color:var(--ink);background:none}
 .pvnav{gap:12px}
 
+/* Menu du haut en verre dépoli. La classe .hide le fait remonter hors de l'écran quand on scrolle vers le bas (géré en JS plus bas) */
 header{display:none}
 nav{top:max(14px,env(safe-area-inset-top,0px))!important;bottom:auto!important;left:50%!important;right:auto!important;transform:translate(-50%,0)!important;padding:6px!important;gap:2px;border-radius:999px;
  background:linear-gradient(180deg,rgba(255,255,255,.72),rgba(255,255,255,.5))!important;
@@ -307,6 +340,7 @@ nav.hide{transform:translate(-50%,-170%)!important;opacity:0;pointer-events:none
 nav a{color:var(--ink)}
 @media (prefers-reduced-motion:reduce){nav{transition:opacity .2s}nav.hide{transform:translate(-50%,0)!important}}
 
+/* Accueil : mon nom en géant, la carte "en ce moment" et le bandeau défilant des langages */
 #accueil{position:relative;overflow:hidden}
 #accueil[data-hero="b"] h1{font-size:clamp(54px,14.2vw,232px);letter-spacing:-.055em;line-height:.88;margin-bottom:6px}
 .hrow{display:flex;justify-content:space-between;align-items:flex-start;gap:28px 48px;flex-wrap:wrap;margin-top:26px}
@@ -323,6 +357,7 @@ nav a{color:var(--ink)}
 @media (prefers-reduced-motion:reduce){.mqt{animation:none}}
 @media (max-width:760px){#accueil .wrap{padding-bottom:90px}}
 
+/* Corrections : empêcher la page de dépasser sur les côtés (surtout sur téléphone) et espacer un peu les lettres des titres */
 html,body{overflow-x:clip}#veille{overflow-x:clip}
 #accueil[data-hero="b"] h1,h1{letter-spacing:-.015em}
 h2{letter-spacing:-.005em}
@@ -332,6 +367,7 @@ h3,.proj h3,.doc h3,.now b{letter-spacing:.005em}
 #accueil[data-hero="b"] h1{font-size:clamp(54px,12.6vw,204px)}@media (min-width:761px){#accueil h1{white-space:nowrap}}
 .miss .grp{font-size:15px;font-weight:600;color:var(--acc);letter-spacing:0;margin:0}
 
+/* ===== FOOTER (pied de page) : bloc bordeaux avec mon nom en grand, les liens et le "Retour en haut" ===== */
 footer.ft{display:block;padding:0;margin-top:40px;font-size:14px;color:var(--base)}
 .ft-in{background:var(--ink);border-radius:44px 44px 0 0;padding:clamp(36px,6vw,72px) max(24px,env(safe-area-inset-left,0px)) 26px;max-width:none}
 .ft-name{font:800 clamp(52px,13vw,200px)/.9 var(--head);letter-spacing:-.015em;margin:0 auto;max-width:1180px;color:var(--base);opacity:.96}
@@ -342,10 +378,13 @@ footer.ft{display:block;padding:0;margin-top:40px;font-size:14px;color:var(--bas
 .ft-top{color:var(--base);border-bottom:2px solid var(--mi);padding-bottom:2px}
 .ft-top:hover{color:var(--mi)}
 .ft a:focus-visible{outline:2px solid var(--mi);outline-offset:4px;border-radius:4px}
+/* ===== BOUTON "Me contacter" (fixe en bas à gauche) et sa FENÊTRE ===== */
+/* .off = le bouton disparaît quand on arrive sur le footer */
 .cbtn{position:fixed;left:max(18px,env(safe-area-inset-left,0px));bottom:max(18px,env(safe-area-inset-bottom,0px));z-index:40;background:var(--acc);color:#fff;border:0;border-radius:999px;padding:14px 26px;font:600 15px var(--body);cursor:pointer;box-shadow:0 8px 22px rgba(196,43,52,.32);transition:background .3s,transform .3s}
 .cbtn.off{opacity:0;pointer-events:none;transform:translateY(10px)}
 .cbtn:hover{background:var(--ink);transform:translateY(-2px)}
 .cbtn:focus-visible{outline:3px solid var(--mi);outline-offset:3px}
+/* La fenêtre : .cm = tout l'écran, .cm-bd = fond flouté, .cm-box = la boîte crème, .cm-row = une ligne (e-mail, LinkedIn...) */
 .cm[hidden]{display:none}
 .cm{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:16px}
 .cm-bd{position:absolute;inset:0;background:rgba(59,18,19,.45);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
@@ -365,16 +404,22 @@ footer.ft{display:block;padding:0;margin-top:40px;font-size:14px;color:var(--bas
 .cm-b{display:inline-block;border:1.5px solid var(--ink);background:none;color:var(--ink);border-radius:12px;padding:9px 16px;font:600 14px var(--body);cursor:pointer;transition:background .3s,color .3s}
 .cm-b:hover{background:var(--ink);color:var(--base)}
 .cm-live{margin:12px 0 0;min-height:1.4em;font-size:13px;color:var(--acc);font-weight:600}
+/* Sur petit écran, les boutons de la fenêtre passent sous le texte */
 @media (max-width:520px){.cm-row{grid-template-columns:auto minmax(0,1fr)}.cm-act{grid-column:1/-1;justify-content:flex-start}}
 @media (prefers-reduced-motion:reduce){.cm-box{animation:none}.cbtn{transition:none}}
 </style>
 </head>
 <body>
+<!-- ===== MENU DU HAUT (barre en verre, les liens mènent aux sections grâce aux id) ===== -->
 <nav class="glass" id="nav" aria-label="Rubriques">
 <a href="#accueil">accueil</a><a href="#apropos">qui suis-je ?</a><a href="#entreprise">entreprise</a><a href="#projets">projets</a><a href="#competences">compétences</a><a href="#veille">veille</a><a href="#contact">contact</a>
 </nav>
 
+<!-- ===== CONTENU DE LA PAGE : une <section> par rubrique ===== -->
 <main>
+<!-- 1) ACCUEIL : mon nom, ma formation, la carte "en ce moment", le bandeau des langages.
+     Le lien e-mail de cette section est rempli automatiquement par le JavaScript (voir tout en bas),
+     comme ça mon adresse n'est écrite qu'à un seul endroit : dans la section Contact. -->
 <section id="accueil" data-hero="b"><div class="wrap">
 <h1>Sirine <span class="c2">Grich</span></h1>
 <div class="hrow"><div class="hl2"><p class="sub">Étudiante en BTS SIO option SLAM</p>
@@ -382,6 +427,7 @@ footer.ft{display:block;padding:0;margin-top:40px;font-size:14px;color:var(--bas
 <aside class="now" aria-label="En ce moment"><p><b>Alternance</b>SIET Déménagement</p><p><b>Formation</b>BTS SIO option SLAM, deuxième année</p><a class="lnk" href="#projets"><span>Voir mes projets</span><i aria-hidden="true">↗</i></a></aside></div></div>
 <div class="mq" aria-hidden="true"><div class="mqt"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>C#</span><span>PHP</span><span>WordPress</span><span>SQL</span><span>Git</span><span>HTML</span><span>CSS</span><span>JavaScript</span><span>C#</span><span>PHP</span><span>WordPress</span><span>SQL</span><span>Git</span></div></div></section>
 
+<!-- 2) PRÉSENTATION ET PARCOURS ("Qui suis-je ?") : mon texte à gauche, ma frise de parcours à droite -->
 <section id="apropos"><div class="wrap">
 <h2>Présentation et parcours</h2>
 <div class="split">
@@ -396,6 +442,7 @@ footer.ft{display:block;padding:0;margin-top:40px;font-size:14px;color:var(--bas
 <p>Le format de l’alternance me permet de confronter quotidiennement les enseignements théoriques aux exigences réelles du monde professionnel.</p>
 <p style="margin:0">Ce cursus m’offre un excellent socle pour explorer les différentes facettes de l’informatique avant de choisir la branche définitive dans laquelle je souhaite me spécialiser.</p>
 </div>
+<!-- La frise : le trait rouge se remplit pendant qu'on scrolle (JS). Pour ajouter une étape, copier un <li> -->
 <div><h3 style="margin:0 0 22px">Mon parcours</h3><div class="tlw"><i class="tlf"></i><ul class="tl">
 <li><b>Depuis 2025</b><div>BTS SIO option SLAM<span>Nexa Campus Lyon | École tech et digital</span></div></li>
 <li><b>2020 - 2024</b><div>Licence de droit (L2)<span>Université Jean-Moulin Lyon 3</span></div></li>
@@ -404,6 +451,7 @@ footer.ft{display:block;padding:0;margin-top:40px;font-size:14px;color:var(--bas
 </ul></div></div>
 </div></div></section>
 
+<!-- 3) ENTREPRISE ET ALTERNANCE : SIET Déménagement et mes missions -->
 <section id="entreprise"><div class="wrap">
 <h2>Entreprise et alternance</h2>
 <div class="split rev">
@@ -422,6 +470,9 @@ footer.ft{display:block;padding:0;margin-top:40px;font-size:14px;color:var(--bas
 </div>
 </div></div></section>
 
+<!-- 4) PROJETS : une carte (<article>) par projet.
+     Pour en ajouter un, copier une carte entière et changer le titre, les langages et le texte.
+     Les captures sont dans img/ (kuzco-1.jpg, kuzco-2.jpg...). -->
 <section id="projets"><div class="wrap">
 <h2>Mes projets</h2>
 <div class="plist">
@@ -431,6 +482,7 @@ footer.ft{display:block;padding:0;margin-top:40px;font-size:14px;color:var(--bas
 <article class="proj hl"><div><h3>Application de Quizz (façon Kahoot)</h3><small>Application de bureau</small><ul class="chips" style="margin:0"><li>C# orienté objet</li></ul></div><div><p>Reproduction complète de l’interface et de la dynamique de jeu d’un quiz interactif, avec gestion des interactions utilisateur et de la logique de score.</p><p class="k">Compétences validées : Travailler en mode projet · Mettre à disposition des utilisateurs un service informatique · Organiser son développement professionnel.</p><div class="pvb"><button class="lnk pvt" type="button" aria-expanded="false"><span>Voir l’aperçu</span></button></div></div><div class="pv"><div><div class="pvin"><div class="strip" tabindex="0" aria-label="Aperçu de Application de Quizz (façon Kahoot)"><figure class="shot"><img src="img/quizz-1.jpg" alt="Application de Quizz (façon Kahoot), capture 1" loading="lazy" onerror="this.remove()"><figcaption><span><b>Application de Quizz (façon Kahoot)</b>Capture 1, ton image arrive ici</span></figcaption></figure><figure class="shot"><img src="img/quizz-2.jpg" alt="Application de Quizz (façon Kahoot), capture 2" loading="lazy" onerror="this.remove()"><figcaption><span><b>Application de Quizz (façon Kahoot)</b>Capture 2, ton image arrive ici</span></figcaption></figure><figure class="shot"><img src="img/quizz-3.jpg" alt="Application de Quizz (façon Kahoot), capture 3" loading="lazy" onerror="this.remove()"><figcaption><span><b>Application de Quizz (façon Kahoot)</b>Capture 3, ton image arrive ici</span></figcaption></figure></div><div class="pvnav"><button class="lnk pvp" type="button"><span>Précédent</span></button><button class="lnk pvn" type="button"><span>Suivant</span></button><span class="ct">1 / 3</span></div></div></div></div></article>
 </div></div></section>
 
+<!-- 5) CV ET TABLEAU DE SYNTHÈSE : les deux PDF dans le dossier docs/ (ils s'ouvrent dans un nouvel onglet) -->
 <section id="competences" style="min-height:80vh"><div class="wrap">
 <h2>CV et tableau de synthèse</h2>
 <div class="docs">
@@ -438,6 +490,8 @@ footer.ft{display:block;padding:0;margin-top:40px;font-size:14px;color:var(--bas
 <div class="tilt glass doc"><span class="chip">PDF - Épreuve E5</span><h3>Mon tableau de synthèse E5</h3><p class="d1">Pour relier mes activités aux compétences évaluées.</p><p>Ce tableau met en lien mes réalisations, mes situations professionnelles et les compétences mobilisées dans le cadre de l’épreuve E5.</p><a class="lnk" target="_blank" rel="noopener" href="docs/Tableau-de-synthese-E5-2.pdf"><span>Ouvrir le tableau</span><i aria-hidden="true">↗</i></a></div>
 </div></div></section>
 
+<!-- 6) VEILLE TECHNOLOGIQUE : texte, outils, puis la galerie 3D des articles.
+     Les articles eux-mêmes ne sont pas écrits ici mais dans le JavaScript (la liste "var A"). -->
 <section id="veille"><div class="wrap">
 <h2>L’intelligence artificielle dans le développement web</h2>
 <div class="cols">
@@ -445,6 +499,7 @@ footer.ft{display:block;padding:0;margin-top:40px;font-size:14px;color:var(--bas
 <div class="pad tools glass"><h3 style="margin-bottom:16px">Outils utilisés pour la veille</h3><ul class="chips"><li>Google Alerts</li><li>LinkedIn</li><li>GitHub</li><li>Le Monde Informatique</li><li>JDN</li><li>IT Social</li></ul><p style="margin:0">Ces outils me permettent de suivre l’actualité, de comparer plusieurs sources et d’identifier les évolutions importantes autour de l’IA et du développement web.</p></div>
 </div>
 <h3 class="keep" style="font-size:clamp(26px,3vw,38px)">Articles sélectionnés</h3>
+<!-- Galerie des articles : les cartes sont créées par le JavaScript. #ov = la fenêtre qui s'ouvre quand on clique sur un article -->
 <div id="st" aria-label="Galerie des articles de veille">
 <div id="wall"><div id="ring"></div></div>
 <div id="cap" aria-live="polite"></div>
@@ -454,6 +509,7 @@ footer.ft{display:block;padding:0;margin-top:40px;font-size:14px;color:var(--bas
 <div class="pad keep hl haze"><h3 style="margin-bottom:12px">Ce que j’en retiens</h3><p>Les articles consultés montrent que l’intelligence artificielle est devenue un véritable levier d’assistance pour les développeurs web. Elle permet d’accélérer certaines tâches comme la génération de code, la documentation, les tests ou encore l’optimisation de certaines étapes du développement.</p><p>Cependant, ces mêmes sources rappellent aussi que l’IA présente des limites importantes. Le contrôle humain, la vérification du code, la sécurité applicative et la compréhension du besoin restent indispensables.</p><p style="margin:0">L’IA apparaît donc comme un outil puissant, mais non autonome.</p></div>
 </div></section>
 
+<!-- 7) CONTACT : mon adresse e-mail est ici (c'est la "source" que le JavaScript recopie ailleurs) -->
 <section id="contact" style="min-height:70vh"><div class="wrap">
 <h2>Contact</h2>
 <div class="row">
@@ -462,6 +518,7 @@ footer.ft{display:block;padding:0;margin-top:40px;font-size:14px;color:var(--bas
 <a class="lnk" href="mailto:gr.sirine23@gmail.com"><span>gr.sirine23@gmail.com</span><i aria-hidden="true">↗</i></a>
 </div></div></section>
 </main>
+<!-- ===== FOOTER ===== -->
 <footer class="ft">
 <div class="ft-in">
 <p class="ft-name" aria-hidden="true">Sirine Grich</p>
@@ -471,13 +528,16 @@ footer.ft{display:block;padding:0;margin-top:40px;font-size:14px;color:var(--bas
 <div class="ft-bot"><span>© 2026 - Sirine Grich - Tous droits réservés</span><a href="#accueil" class="ft-top">Retour en haut</a></div>
 </div>
 </footer>
+<!-- ===== BOUTON "Me contacter" + FENÊTRE DE CONTACT (cachée tant qu'on ne clique pas : attribut hidden) ===== -->
 <button class="cbtn" id="cbtn" type="button" aria-haspopup="dialog" aria-controls="cmodal">Me contacter</button>
 <div class="cm" id="cmodal" role="dialog" aria-modal="true" aria-labelledby="cm-t" hidden>
 <div class="cm-bd" data-close></div>
 <div class="cm-box" tabindex="-1">
+<!-- Croix de fermeture. L'attribut data-close sert au JavaScript pour savoir sur quoi cliquer pour fermer -->
 <button class="cm-x" type="button" data-close aria-label="Fermer">&#10005;</button>
 <p class="cm-h" id="cm-t">Me contacter</p>
 <div class="cm-list">
+<!-- Les 4 lignes : e-mail (avec Écrire + Copier), LinkedIn, GitHub et CV. Les petits dessins sont des icônes SVG -->
 <div class="cm-row"><span class="cm-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg></span><div class="cm-tx"><b>Écrire</b><span id="cm-mail"></span></div><div class="cm-act"><a class="cm-b" id="cm-w" href="#contact">Écrire</a><button class="cm-b" id="cm-c" type="button">Copier</button></div></div>
 <div class="cm-row"><span class="cm-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 11v5M8 8v.01M12 16v-5M12 13a2.5 2.5 0 0 1 5 0v3"/></svg></span><div class="cm-tx"><b>LinkedIn</b><span>Voir mon profil</span></div><div class="cm-act"><a class="cm-b" href="https://www.linkedin.com/in/sirine-g-5b9801351/" target="_blank" rel="noopener noreferrer">Ouvrir</a></div></div>
 <div class="cm-row"><span class="cm-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg></span><div class="cm-tx"><b>GitHub</b><span>Voir mes projets</span></div><div class="cm-act"><a class="cm-b" href="https://github.com/sirin3gr" target="_blank" rel="noopener noreferrer">Ouvrir</a></div></div>
@@ -487,12 +547,18 @@ footer.ft{display:block;padding:0;margin-top:40px;font-size:14px;color:var(--bas
 </div>
 </div>
 
+<!-- ===================  MON JAVASCRIPT (ce qui bouge)  =================== -->
 <script>
 (function(){
+// reduce = la personne a demandé moins d'animations sur son appareil : je les coupe pour elle
+// mobile = écran étroit (téléphone)
 var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,mobile=innerWidth<700;
 var root=document.documentElement;
+// petite fonction qui donne un nombre au hasard entre a et b
 function rnd(a,b){return a+Math.random()*(b-a)}
+// GL = les caractères qui "brouillent" le texte pendant l'effet de décodage (style matrix)
 var GL='01<>/{}[]#$%&*+=?;:';
+// dec() = l'effet où un texte se décode lettre par lettre quand il apparaît
 function dec(el,txt,dur){
   if(reduce){el.textContent=txt;return}
   var t0=performance.now();el.__k=(el.__k||0)+1;var k=el.__k;
@@ -505,9 +571,12 @@ function dec(el,txt,dur){
 }
 
 function dtxt(el,d){if(el.__d)return;el.__d=1;var s=el.textContent;dec(el,s,d)}
+// le grand titre (mon nom) se décode au chargement de la page
 dtxt(document.querySelector('h1'),1700);
+// les titres h2 se décodent quand ils arrivent à l'écran (IntersectionObserver = "dès que c'est visible")
 var dio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){dtxt(e.target,1000);dio.unobserve(e.target)}})},{threshold:.5});
 document.querySelectorAll('h2').forEach(function(h){dio.observe(h)});
+// Menu : met en rouge le lien de la section où je me trouve pendant que je scrolle
 var links=[].slice.call(document.querySelectorAll('#nav a')),secs=[].slice.call(document.querySelectorAll('section')),curSec='';
 function setActive(){
   var y=innerHeight*.42,id=secs[0].id;
@@ -516,6 +585,8 @@ function setActive(){
   if(id!==curSec){curSec=id;links.forEach(function(l){l.classList.toggle('on',l.getAttribute('href')==='#'+id)})}
 }
 addEventListener('scroll',setActive,{passive:true});addEventListener('resize',setActive);setActive();
+// --- VEILLE : la liste de mes articles (s = source, d = date, t = titre, x = résumé, u = lien) ---
+// Pour en ajouter un, copier une ligne entre accolades {...}
 var A=[
 {s:'JDN',d:'11 février 2026',t:'2026 : de l’ivresse de l’IA à la rigueur des bâtisseurs',x:'Cet article montre qu’en 2026, l’enthousiasme autour de l’IA laisse davantage de place à des usages plus structurés, centrés sur la qualité des données, l’industrialisation et la gouvernance. Il est utile pour introduire une vision récente et plus réaliste de l’IA dans les métiers du développement.',u:'https://www.journaldunet.com/intelligence-artificielle/1547945-2026-de-l-ivresse-de-l-ia-a-la-rigueur-des-batisseurs/'},
 {s:'Le Monde Informatique',d:'20 janvier 2026',t:'Les développeurs restent méfiants sur le code généré par l’IA',x:'Cette source met en avant la prudence des développeurs face au code produit automatiquement. Elle montre que l’IA est largement adoptée, mais qu’elle n’inspire pas encore une confiance totale, notamment en matière de qualité et de vérification.',u:'https://www.lemondeinformatique.fr/actualites/lire-les-developpeurs-restent-mefiants-sur-le-code-genere-par-l-ia-99103.html'},
@@ -528,6 +599,7 @@ var NA=A.length,STEP=20,RAD=640,pos=0,tgt=0,cards=[],last=-1,busy=false,openI=-1
 function wrap(x){return x-NA*Math.round(x/NA)}
 function mod(i){return((i%NA)+NA)%NA}
 function stepBy(n){tgt=Math.round(tgt)+n}
+// Création d'une carte pour chaque article de la liste, placée en cercle 3D
 A.forEach(function(a,i){
   var b=document.createElement('button');b.className='cd';b.type='button';
   b.innerHTML='<div><em></em><small></small></div><h3></h3>';
@@ -537,6 +609,7 @@ A.forEach(function(a,i){
   ring.appendChild(b);cards.push(b);
 });
 ring.style.transform='translateZ(-'+RAD+'px)';
+// frame() tourne en boucle : elle fait glisser doucement le carrousel et gère la transparence des cartes
 function frame(){
   pos+=(tgt-pos)*(reduce?1:.11);if(Math.abs(tgt-pos)<.0005)pos=tgt;
   var ci=mod(Math.round(pos));
@@ -550,6 +623,7 @@ function frame(){
   if(ci!==last&&!st.classList.contains('open')){last=ci;dec(cap,'↳ '+A[ci].t,420)}
   requestAnimationFrame(frame);
 }
+// Interactions : glisser à la souris/au doigt, molette horizontale, flèches du clavier, boutons < >
 wall.addEventListener('pointerdown',function(e){down=true;moved=false;sx=e.clientX;spos=tgt});
 addEventListener('pointermove',function(e){if(!down)return;var dx=e.clientX-sx;if(Math.abs(dx)>6)moved=true;if(moved)tgt=spos-dx/180});
 addEventListener('pointerup',function(){if(!down)return;down=false;if(moved){tgt=Math.round(tgt);setTimeout(function(){moved=false},0)}});
@@ -578,6 +652,7 @@ function bendAnim(h,to,dur,cb){
   var an=h.animate([f0,fm,f1],{duration:reduce?1:dur,easing:'cubic-bezier(.65,0,.25,1)',fill:'forwards'});
   an.onfinish=function(){for(var k in tp)h.style[k]=tp[k];an.cancel();if(cb)cb()};
 }
+// Ouverture / fermeture d'un article (animation de la carte qui se déplie), Échap pour fermer
 function openCard(i){
   if(busy||openI>=0)return;busy=true;openI=i;var a=A[i],cb=rel(cards[i].getBoundingClientRect());
   document.getElementById('dm').textContent=a.s+', '+a.d;dec(document.getElementById('dt'),a.t,900);
@@ -596,6 +671,10 @@ addEventListener('resize',function(){if(hero&&!busy&&openI>=0){var q=px(rel(slot
 requestAnimationFrame(frame);
 })();
 
+// Effets de la version 3 :
+// - les traits au-dessus des blocs s'animent quand ils deviennent visibles
+// - les cartes PDF s'inclinent légèrement avec la souris (.tilt)
+// - le trait de la frise "Mon parcours" se remplit en scrollant
 /* ---- v3 ---- */
 (function(){
   var hlio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');hlio.unobserve(e.target)}})},{threshold:.2});
@@ -610,6 +689,7 @@ requestAnimationFrame(frame);
   addEventListener('scroll',tlp,{passive:true});addEventListener('resize',tlp);tlp();
 })();
 
+// PROJETS : bouton "Afficher l'aperçu" (ouvre/ferme), flèches précédent/suivant et compteur "1 / 3"
 document.querySelectorAll('.proj').forEach(function(p){
   var t=p.querySelector('.pvt'),pv=p.querySelector('.pv'),st=p.querySelector('.strip'),ct=p.querySelector('.ct');
   function upd(){var w=st.children[0].getBoundingClientRect().width+16;ct.textContent=(Math.min(3,Math.round(st.scrollLeft/w)+1))+' / 3'}
@@ -619,15 +699,22 @@ document.querySelectorAll('.proj').forEach(function(p){
   st.addEventListener('scroll',upd,{passive:true});
 });
 
+// MENU QUI SE CACHE : quand je scrolle vers le bas il disparaît, dès que je remonte ou que j'arrête il revient
 (function(){var nv=document.getElementById('nav'),ly=scrollY,tm;
 addEventListener('scroll',function(){var y=scrollY;
  if(y>60&&y>ly+2)nv.classList.add('hide');else if(y<ly-2)nv.classList.remove('hide');
  ly=y;clearTimeout(tm);tm=setTimeout(function(){nv.classList.remove('hide')},220)},{passive:true});
 nv.addEventListener('focusin',function(){nv.classList.remove('hide')});})();
 
+// ACCUEIL : je recopie l'adresse e-mail de la section Contact dans le lien de l'accueil
 (function(){var c=document.querySelector('#contact a[href^="mailto:"]'),h=document.querySelector('#accueil a[href="#contact"]');
 if(c&&h){h.setAttribute('href',c.getAttribute('href'));var sp=h.querySelector('span');if(sp)sp.textContent=c.textContent.replace(/[\s\u2197]+$/,'').trim()}})();
 
+// FENÊTRE "ME CONTACTER" :
+// - open() / close() ouvrent et ferment la fenêtre (Échap, croix et clic à côté fonctionnent aussi)
+// - la touche Tab reste dans la fenêtre tant qu'elle est ouverte (accessibilité)
+// - le bouton "Copier" copie mon adresse ; si le navigateur refuse, une 2e méthode prend le relais
+// - l'adresse vient toujours de la section Contact, donc je ne la change qu'à un seul endroit
 (function(){var m=document.getElementById('cmodal'),b=document.getElementById('cbtn'),box=m.querySelector('.cm-box'),
 src=document.querySelector('#contact a[href^="mailto:"]'),mail=src?src.getAttribute('href').replace(/^mailto:/,''):'',
 tx=document.getElementById('cm-mail'),w=document.getElementById('cm-w'),c=document.getElementById('cm-c'),lv=document.getElementById('cm-live'),tm;
@@ -645,6 +732,7 @@ c.addEventListener('click',function(){
  function fb(){var t=document.createElement('textarea');t.value=mail;t.setAttribute('readonly','');t.style.cssText='position:fixed;opacity:0';document.body.appendChild(t);t.select();var ok=false;try{ok=document.execCommand('copy')}catch(e){}document.body.removeChild(t);done(ok)}});
 })();
 
+// BOUTON "Me contacter" : il disparaît quand le footer est visible à l'écran
 (function(){var b=document.getElementById('cbtn'),f=document.querySelector('footer.ft');
 if(b&&f&&'IntersectionObserver' in window){new IntersectionObserver(function(e){b.classList.toggle('off',e[0].isIntersecting)},{threshold:.15}).observe(f)}})();
 </script>
