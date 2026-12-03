@@ -1,0 +1,8 @@
+Depose ici tes captures de projets (JPG, 16/10 de preference, environ 1600 x 1000 px, moins de 300 Ko chacune) :
+
+kuzco-1.jpg  kuzco-2.jpg  kuzco-3.jpg
+calculatrice-1.jpg  calculatrice-2.jpg  calculatrice-3.jpg
+tier-list-1.jpg  tier-list-2.jpg  tier-list-3.jpg
+quizz-1.jpg  quizz-2.jpg  quizz-3.jpg
+
+Tant qu'une image est absente, un cadre de remplacement s'affiche a sa place.
