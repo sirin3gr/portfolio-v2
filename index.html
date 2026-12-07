@@ -209,6 +209,17 @@ footer a,footer p{display:block;margin:0 0 7px;font-size:14px;opacity:.9}footer 
 /* Sur petit écran, les boutons de la fenêtre passent sous le texte */
 @media (max-width:520px){.cm-row{grid-template-columns:auto minmax(0,1fr)}.cm-act{grid-column:1/-1;justify-content:flex-start}}
 @media (prefers-reduced-motion:reduce){.cm-box{animation:none}.cbtn{transition:none}}
+
+/* ===== CARTES ET BOUTONS À LA MÊME HAUTEUR (projets et CV) ===== */
+.pg{align-items:stretch}
+.pc{display:flex;flex-direction:column}
+.pc .bd{flex:1;display:flex;flex-direction:column}
+.pc .bd .pvt{margin-top:auto;align-self:flex-start}
+.pc .bd .kc{margin-bottom:18px}
+.cta2{align-items:stretch}
+.dc{display:flex;flex-direction:column;align-items:flex-start}
+.dc .btn{margin-top:auto}
+.dc p:last-of-type{margin-bottom:26px}
 </style>
 </head>
 <body>
