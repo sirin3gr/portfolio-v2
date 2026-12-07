@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Modernisation des devis | Sirine Grich, portfolio BTS SIO SLAM</title>
+<meta name="description" content="Analyse des processus commerciaux et optimisation logicielle du système de devis de l’entreprise.">
+<link rel="stylesheet" href="fonts.css"><style>
+:root{--base:#FDF1CC;--butter:#FCE9AB;--ink:#3B1213;--mut:#6E3B3B;--acc:#C42B34;--vi:#DF4C74;--rose:#F7C3D0;--mi:#FC8A2D;--pk:#9E9820;--sage:#E9E6A8;--f:'Poppins',system-ui,sans-serif;--s:'Fraunces',Georgia,serif;--hand:'Caveat','Segoe Print',cursive}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--base);color:var(--ink);font:400 16px/1.65 var(--f)}
+a{color:inherit}h1,h2,h3{font-family:var(--s);margin:0;line-height:1.02;font-weight:600}
+.wrap{max-width:1040px;margin:0 auto;padding:0 max(20px,4vw)}
+.dd{fill:none;stroke:var(--acc);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.dd.spk{fill:var(--mi);stroke:var(--ink);stroke-width:1.4}
+.hand{font-family:var(--hand);font-weight:700;color:var(--acc);font-size:26px;line-height:1}
+.top{display:flex;justify-content:space-between;align-items:center;padding:22px 0}
+.back{font-weight:600;font-size:14px;text-decoration:none;border:1.5px solid var(--ink);border-radius:999px;padding:8px 18px;min-height:44px;display:inline-flex;align-items:center}
+.back:hover,.back:focus-visible{background:var(--ink);color:var(--base)}
+.hero{padding:34px 0 30px;position:relative}
+.hero .hand{display:inline-flex;align-items:flex-start;gap:6px;transform:rotate(-3deg);margin-bottom:8px}
+.hero .hand .ar{width:50px;height:38px;margin-top:12px}
+h1{font-size:clamp(40px,8vw,96px);letter-spacing:-.015em;margin-bottom:22px;max-width:15ch}
+.lead{font-size:clamp(17px,2vw,21px);color:var(--mut);max-width:60ch;margin:0}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:12px;background:var(--ink);color:var(--base);border-radius:999px;padding:8px 8px 8px 24px;font-weight:600;font-size:15px;text-decoration:none;min-height:48px;transition:background .3s,transform .3s}
+.btn i{display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:var(--base);color:var(--ink);font-style:normal}
+.btn:hover{background:var(--acc);transform:translateY(-2px)}
+.btn.o{background:none;color:var(--ink);border:1.5px solid var(--ink)}.btn.o i{background:var(--ink);color:var(--base)}.btn.o:hover{background:var(--ink);color:var(--base)}
+.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));margin:34px 0 0;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+.strip>div{padding:16px 18px;border-left:1.5px solid rgba(59,18,19,.25)}.strip>div:first-child{border-left:0;padding-left:0}
+.strip small{display:block;font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--acc);margin-bottom:2px}
+.strip p{margin:0;font-weight:500;font-size:15px;line-height:1.4}
+.cps{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin:22px 0 0}
+.cps .hand{margin-right:6px}
+.cps span.c{background:var(--butter);border-radius:999px;padding:4px 14px;font-size:13px;font-weight:600}
+.ap{margin:40px 0 10px}
+.ap .hand{display:block;margin-bottom:10px;transform:rotate(-2deg)}
+.gal{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 4px 18px}
+.shot{margin:0;flex:0 0 min(88%,560px);scroll-snap-align:start;border-radius:20px;overflow:hidden;background:linear-gradient(135deg,var(--vi),var(--mi));aspect-ratio:16/10;position:relative;border:6px solid #fff;box-shadow:0 14px 32px rgba(59,18,19,.14)}
+.shot:nth-child(2n){background:linear-gradient(135deg,var(--pk),var(--sage))}
+.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
+.shot figcaption{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font-weight:600;font-size:14px;padding:12px;color:var(--base)}
+.shot figcaption b{display:block;font:600 24px/1.1 var(--s)}
+.shot .cp{position:absolute;left:12px;bottom:10px;z-index:2;background:rgba(59,18,19,.88);color:var(--base);border-radius:999px;padding:3px 14px;font-size:12.5px;font-weight:600}
+.shot img+figcaption{display:none}
+.tl{position:relative;margin:50px 0 20px;padding-left:64px}
+.tl:before{content:"";position:absolute;left:21px;top:8px;bottom:8px;width:0;border-left:3px dashed var(--acc);opacity:.55}
+.st{position:relative;padding:0 0 46px}
+.st .dot{position:absolute;left:-64px;top:-2px;width:44px;height:44px;border-radius:50%;background:var(--acc);color:var(--base);display:grid;place-items:center;font:700 20px/1 var(--hand);box-shadow:0 0 0 6px var(--base)}
+.st .hand{display:block;margin-bottom:4px;font-size:24px}
+.st h2{font-size:clamp(26px,3.6vw,38px);margin-bottom:14px}
+p.t{max-width:66ch;margin:0}
+ul.l{max-width:66ch;margin:0;padding-left:22px;display:flex;flex-direction:column;gap:8px}
+ul.l li::marker{color:var(--acc)}
+.mt{max-width:66ch;margin:0 0 10px;font-size:14.5px;color:var(--mut)}.mt b{color:var(--ink)}
+.shot.zm{cursor:zoom-in}.shot.zm:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.shot.zm:after{content:"Agrandir";position:absolute;right:12px;top:10px;z-index:2;background:rgba(59,18,19,.88);color:var(--base);border-radius:999px;padding:2px 12px;font-size:12px;font-weight:600;opacity:0;transition:opacity .25s}
+.shot.zm:hover:after,.shot.zm:focus-visible:after{opacity:1}
+.lb{position:fixed;inset:0;z-index:100;background:rgba(59,18,19,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:56px 16px 20px;gap:12px}
+.lb[hidden]{display:none}
+.lb img{max-width:min(96vw,1200px);max-height:78vh;border-radius:14px;box-shadow:0 20px 60px rgba(0,0,0,.4);background:#fff}
+.lb p{margin:0;color:var(--base);font-family:var(--hand);font-weight:700;font-size:26px;text-align:center}
+.lb button{position:absolute;border:0;border-radius:50%;width:48px;height:48px;background:var(--base);color:var(--ink);font-size:22px;cursor:pointer;display:grid;place-items:center}
+.lb button:hover{background:var(--mi)}
+.lb .x{top:14px;right:14px}.lb .pv{left:14px;top:50%}.lb .nx2{right:14px;top:50%}
+@media(max-width:640px){.lb .pv{left:8px;top:auto;bottom:14px}.lb .nx2{right:8px;top:auto;bottom:14px}}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}.rv.in{opacity:1;transform:none}
+.nx{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:30px 0 50px;border-top:1.5px solid rgba(59,18,19,.18)}
+footer{padding:0 0 36px;font-size:13px;color:var(--mut)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+@media(max-width:640px){.tl{padding-left:50px}.st .dot{left:-50px;width:36px;height:36px;font-size:17px}.tl:before{left:17px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+</style></head><body>
+<div class="wrap"><div class="top"><a class="back" href="index.html#projets">← Retour aux projets</a></div>
+<main><header class="hero"><span class="hand">Alternance · Processus métier<svg class="dd ar" viewBox="0 0 120 90" aria-hidden="true"><path d="M6 82C10 24 64 6 108 30"/><path d="M92 14l17 17-23 8"/></svg></span><h1>Modernisation des devis</h1><p class="lead">Analyse des processus commerciaux et optimisation logicielle du système de devis de l’entreprise.</p><div class="btns"></div>
+<div class="strip"><div><small>Type</small><p>Alternance, SIET Déménagement (Lyon)</p></div><div><small>Période</small><p>10/10/2025</p></div><div><small>Technologies</small><p>Système de devis de l’entreprise</p></div></div>
+<div class="cps"><span class="hand">compétences E5 :</span><span class="c">Répondre aux incidents et aux demandes d’assistance et d’évolution</span><span class="c">Mettre à disposition des utilisateurs un service informatique</span></div></header>
+<div class="tl"><section class="st rv"><span class="dot">1</span><span class="hand">le point de départ</span><h2>Description</h2><p class="t">Analyse des processus commerciaux et optimisation logicielle du système de devis pour fluidifier la gestion, le traitement et le stockage des informations clients au sein de l’entreprise.</p></section></div>
+<div class="nx"><a class="btn o" href="index.html#projets">Tous les projets <i>↗</i></a><a class="btn o" href="projet-portfolio.html">Projet suivant : Portfolio <i>→</i></a></div></main>
+<footer>© 2026 - Sirine Grich - Portfolio BTS SIO SLAM</footer></div>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Capture agrandie" hidden><button class="x" type="button" aria-label="Fermer">×</button><button class="pv" type="button" aria-label="Capture précédente">←</button><img alt=""><p></p><button class="nx2" type="button" aria-label="Capture suivante">→</button></div><script>window.addEventListener('load',function(){var sh=[].slice.call(document.querySelectorAll('.shot')).filter(function(s){return s.querySelector('img')});if(!sh.length)return;var lb=document.getElementById('lb'),im=lb.querySelector('img'),cp=lb.querySelector('p'),i=0,last=null;
+function show(n){i=(n+sh.length)%sh.length;var s=sh[i].querySelector('img');im.src=s.src;im.alt=s.alt;cp.textContent=sh[i].querySelector('.cp').textContent}
+function open(n){last=document.activeElement;show(n);lb.hidden=false;document.body.style.overflow='hidden';lb.querySelector('.x').focus()}
+function close(){lb.hidden=true;document.body.style.overflow='';im.removeAttribute('src');if(last)last.focus()}
+sh.forEach(function(s,n){s.classList.add('zm');s.tabIndex=0;s.setAttribute('role','button');s.setAttribute('aria-label','Agrandir : '+s.querySelector('.cp').textContent);s.addEventListener('click',function(){open(n)});s.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open(n)}})});
+lb.querySelector('.x').addEventListener('click',close);lb.querySelector('.pv').addEventListener('click',function(){show(i-1)});lb.querySelector('.nx2').addEventListener('click',function(){show(i+1)});
+lb.addEventListener('click',function(e){if(e.target===lb)close()});
+document.addEventListener('keydown',function(e){if(lb.hidden)return;if(e.key==='Escape')close();else if(e.key==='ArrowLeft')show(i-1);else if(e.key==='ArrowRight')show(i+1);else if(e.key==='Tab'){var f=[].slice.call(lb.querySelectorAll('button')),a=document.activeElement,k=f.indexOf(a);e.preventDefault();f[(k+(e.shiftKey?-1:1)+f.length)%f.length].focus()}})});</script>
+<script>(function(){var r=document.querySelectorAll('.rv');if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion:reduce)').matches){r.forEach(function(x){x.classList.add('in')});return}var o=new IntersectionObserver(function(a){a.forEach(function(y){if(y.isIntersecting){y.target.classList.add('in');o.unobserve(y.target)}})},{threshold:.15});r.forEach(function(x){o.observe(x)})})();</script></body></html>
