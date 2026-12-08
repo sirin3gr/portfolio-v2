@@ -587,7 +587,7 @@ function $(i){return document.getElementById(i)}
 // --- MENU : il se cache quand je scrolle vers le bas, revient dès que je remonte ou que j'arrête ---
 (function(){var nv=$('nav'),ly=scrollY,tm,links=[].slice.call(nv.querySelectorAll('a')),secs=links.map(function(a){return document.querySelector(a.getAttribute('href'))});
 // met en rouge le lien de la section où je me trouve
-function act(){var y=innerHeight*.4,id=0;secs.forEach(function(s,i){if(s.getBoundingClientRect().top<=y)id=i});links.forEach(function(a,i){a.classList.toggle('on',i===id)})}
+function act(){var y=innerHeight*.4,id=0;secs.forEach(function(s,i){if(s.getBoundingClientRect().top<=y)id=i});if(innerHeight+scrollY>=document.documentElement.scrollHeight-6)id=secs.length-1;links.forEach(function(a,i){a.classList.toggle('on',i===id)})}
 addEventListener('scroll',function(){var y=scrollY;if(y>80&&y>ly+2)nv.classList.add('hide');else if(y<ly-2)nv.classList.remove('hide');ly=y;clearTimeout(tm);tm=setTimeout(function(){nv.classList.remove('hide')},220);act();reveal();frise()},{passive:true});
 addEventListener('resize',function(){act();frise()});
 nv.addEventListener('focusin',function(){nv.classList.remove('hide')});act()})();
