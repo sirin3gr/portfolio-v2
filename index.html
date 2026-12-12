@@ -461,6 +461,18 @@ background:radial-gradient(55% 65% at 85% 12%,#9E9820 0,transparent 70%),radial-
 #accueil .btn{background:#fdf1cc;color:#3B1213}#accueil .btn i{background:#3B1213;color:#fdf1cc}
 #accueil .btn.o{background:none;color:#fdf1cc;border:1.5px solid #fdf1cc}#accueil .btn.o i{background:#fdf1cc;color:#3B1213}
 #accueil .btn:hover{background:var(--mi);color:#3B1213}#accueil .btn.o:hover{background:#fdf1cc;color:#3B1213}
+/* ---- HARMONISATION : même fond dégradé à grain et même serif sur tout le site ---- */
+#veille,footer{position:relative;isolation:isolate;background:radial-gradient(55% 65% at 85% 12%,#9E9820 0,transparent 70%),radial-gradient(55% 65% at 12% 92%,#DF4C74 0,transparent 72%),radial-gradient(40% 50% at 55% 55%,#FC8A2D55 0,transparent 70%),radial-gradient(50% 60% at 10% 8%,#C42B34aa 0,transparent 70%),linear-gradient(160deg,#5a2a1c,#3B1213);color:#f6e6c3}
+#veille::after,footer::after{content:"";position:absolute;inset:0;z-index:-1;opacity:.5;mix-blend-mode:overlay;border-radius:inherit;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1.1 -.1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+footer .big{color:transparent;background:linear-gradient(100deg,#fff6df 0%,#F7C3D0 55%,#FCE9AB 100%);-webkit-background-clip:text;background-clip:text;font-weight:400;line-height:.95}
+footer h4{color:#FCE9AB}
+h3{font-family:var(--it);font-weight:400;letter-spacing:0;line-height:1.08}
+#lgmodal h3,.ac h3{font-family:var(--head);font-weight:700}
+h3.sh{font-size:clamp(30px,3.4vw,44px);font-weight:400}
+.two h3,.vt h3,.fl h3,.mc h3,.fi h3{font-size:clamp(26px,2.6vw,32px)}
+.cc h3{font-weight:400}
+/* la section veille est longue et pleine de texte : même fond, mais des couleurs plus sourdes pour que la lecture reste confortable */
+#veille{background:radial-gradient(45% 30% at 92% 6%,#9E9820aa 0,transparent 70%),radial-gradient(45% 30% at 6% 98%,#DF4C7488 0,transparent 72%),radial-gradient(40% 25% at 60% 55%,#FC8A2D33 0,transparent 70%),radial-gradient(40% 25% at 6% 4%,#C42B34aa 0,transparent 70%),linear-gradient(160deg,#4a1f1a,#3B1213)}
 </style>
 </head>
 <body>
