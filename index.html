@@ -462,14 +462,19 @@ h1,h2,.it,h2 em.it{font-family:'DM Serif Display',Georgia,serif;font-style:norma
 .vit .vs{grid-template-columns:1fr}
 .vit .tg{margin:8px 0 0}
 .vit .nf{background:#fff;border-radius:26px;padding:clamp(22px,3vw,40px);border-left:8px solid var(--vi);box-shadow:0 14px 34px rgba(59,18,19,.1);max-width:860px}
-/* VEILLE : les 4 articles à gauche (2 colonnes de 2), "Ce que j'en retiens" à droite */
-.vlay{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:start;margin-top:22px}
+/* VEILLE : les 4 articles côte à côte, puis "Ce que j'en retiens" en dessous sur 2 colonnes */
+.vlay{display:block;margin-top:22px}
 .vlay .vl .sh{margin-top:0}
-.vlay .wl{grid-template-columns:repeat(2,minmax(0,1fr))}
-.vlay .vt{margin-top:0;display:block;position:sticky;top:100px}
-.vlay .vt>div{max-width:none}
-@media(max-width:1100px){.vlay{grid-template-columns:1fr}.vlay .vt{position:static}}
-@media(max-width:640px){.vlay .wl{grid-template-columns:1fr}}
+.vlay .wl{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.vlay .ac{padding:20px 18px}
+.vlay .ac h3{font-size:clamp(17px,1.5vw,20px)}
+.vlay .ac p{font-size:14px}
+.vlay .vt{margin-top:clamp(36px,5vw,64px);display:block;position:static}
+.vlay .vt>div{max-width:none;column-count:2;column-gap:clamp(32px,5vw,72px)}
+.vlay .vt h3{column-span:all;margin-bottom:14px}
+.vlay .vt p{margin-top:0}
+@media(max-width:1200px){.vlay .wl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.vlay .wl{grid-template-columns:1fr}.vlay .vt>div{column-count:1}}
 </style>
 </head>
 <body>
